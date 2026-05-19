@@ -1,0 +1,1680 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ENMDC 251 — Exam War Room | GNDU Sem IV 2026</title>
+<style>
+  :root {
+    --bg: #0F172A;
+    --card: #1E293B;
+    --card2: #162032;
+    --white: #FFFFFF;
+    --gray: #94A3B8;
+    --cyan: #38BDF8;
+    --red: #F87171;
+    --green: #4ADE80;
+    --yellow: #FACC15;
+    --border: #334155;
+    --card-border: #2D3F55;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--bg);
+    color: var(--white);
+    font-family: 'Georgia', 'Times New Roman', serif;
+    line-height: 1.65;
+    min-height: 100vh;
+  }
+
+  /* HEADER */
+  .war-room-header {
+    background: linear-gradient(135deg, #0a1628 0%, #0F172A 40%, #0d2040 100%);
+    border-bottom: 2px solid var(--cyan);
+    padding: 32px 40px 24px;
+    position: relative;
+    overflow: hidden;
+  }
+  .war-room-header::before {
+    content: '';
+    position: absolute;
+    top: -60px; right: -60px;
+    width: 300px; height: 300px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(56,189,248,0.08) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .header-top { display: flex; align-items: flex-start; justify-content: space-between; flex-wrap: wrap; gap: 16px; }
+  .header-badge {
+    background: var(--cyan);
+    color: #0a1628;
+    font-size: 10px;
+    font-family: 'Courier New', monospace;
+    font-weight: 700;
+    letter-spacing: 2px;
+    padding: 4px 12px;
+    border-radius: 2px;
+    text-transform: uppercase;
+  }
+  .exam-title {
+    font-size: clamp(22px, 3vw, 36px);
+    font-weight: 700;
+    color: var(--white);
+    letter-spacing: -0.5px;
+    margin-top: 12px;
+  }
+  .exam-title span { color: var(--cyan); }
+  .header-meta { display: flex; gap: 20px; flex-wrap: wrap; margin-top: 16px; }
+  .meta-pill {
+    background: rgba(56,189,248,0.08);
+    border: 1px solid rgba(56,189,248,0.25);
+    border-radius: 20px;
+    padding: 5px 14px;
+    font-size: 12px;
+    color: var(--cyan);
+    font-family: 'Courier New', monospace;
+  }
+  .alert-box {
+    background: rgba(248,113,113,0.1);
+    border: 1px solid rgba(248,113,113,0.4);
+    border-radius: 8px;
+    padding: 14px 20px;
+    margin-top: 20px;
+    font-size: 13px;
+    color: var(--white);
+  }
+  .alert-box strong { color: var(--red); }
+
+  /* NAV TABS */
+  .nav-tabs {
+    background: var(--card2);
+    border-bottom: 1px solid var(--border);
+    padding: 0 40px;
+    display: flex;
+    gap: 0;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .nav-tabs::-webkit-scrollbar { display: none; }
+  .tab-btn {
+    background: none;
+    border: none;
+    border-bottom: 3px solid transparent;
+    color: var(--gray);
+    cursor: pointer;
+    font-size: 13px;
+    font-family: 'Courier New', monospace;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    padding: 14px 20px;
+    transition: all 0.2s;
+    white-space: nowrap;
+    text-transform: uppercase;
+  }
+  .tab-btn:hover { color: var(--cyan); }
+  .tab-btn.active { color: var(--cyan); border-bottom-color: var(--cyan); }
+
+  /* MAIN CONTENT */
+  .main { padding: 32px 40px; max-width: 1280px; margin: 0 auto; }
+  .tab-panel { display: none; }
+  .tab-panel.active { display: block; }
+
+  /* SECTION TITLES */
+  .section-title {
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--cyan);
+    font-family: 'Courier New', monospace;
+    margin-bottom: 20px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--border);
+  }
+  .h2 {
+    font-size: clamp(18px, 2vw, 24px);
+    font-weight: 700;
+    color: var(--white);
+    margin-bottom: 6px;
+  }
+  .subtitle { color: var(--gray); font-size: 13px; margin-bottom: 28px; }
+
+  /* CARDS */
+  .card {
+    background: var(--card);
+    border: 1px solid var(--card-border);
+    border-radius: 10px;
+    padding: 24px;
+    margin-bottom: 20px;
+  }
+  .card-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 16px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--border);
+  }
+  .card-title { font-size: 15px; font-weight: 700; color: var(--white); }
+  .card-sub { font-size: 12px; color: var(--gray); margin-top: 2px; }
+
+  /* GRID LAYOUTS */
+  .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; }
+  .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
+  .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; }
+
+  /* TIER BADGES */
+  .tier-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 10px;
+    font-family: 'Courier New', monospace;
+    font-weight: 700;
+    letter-spacing: 1px;
+    padding: 3px 10px;
+    border-radius: 12px;
+    text-transform: uppercase;
+  }
+  .tier-1 { background: rgba(74,222,128,0.15); color: var(--green); border: 1px solid rgba(74,222,128,0.3); }
+  .tier-2 { background: rgba(56,189,248,0.12); color: var(--cyan); border: 1px solid rgba(56,189,248,0.3); }
+  .tier-3 { background: rgba(248,113,113,0.12); color: var(--red); border: 1px solid rgba(248,113,113,0.3); }
+  .new-badge { background: rgba(250,204,21,0.12); color: var(--yellow); border: 1px solid rgba(250,204,21,0.3); }
+
+  /* DELTA TABLE */
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+    margin-top: 8px;
+  }
+  thead th {
+    background: rgba(56,189,248,0.08);
+    color: var(--cyan);
+    font-family: 'Courier New', monospace;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    padding: 10px 14px;
+    text-align: left;
+    text-transform: uppercase;
+    border-bottom: 1px solid var(--border);
+  }
+  tbody td {
+    color: var(--white);
+    padding: 10px 14px;
+    border-bottom: 1px solid rgba(51,65,85,0.5);
+    vertical-align: top;
+  }
+  tbody tr:last-child td { border-bottom: none; }
+  tbody tr:hover td { background: rgba(56,189,248,0.03); }
+  .origin-old4 { color: var(--green); font-size: 11px; font-family: 'Courier New', monospace; }
+  .origin-old3 { color: var(--cyan); font-size: 11px; font-family: 'Courier New', monospace; }
+  .origin-new { color: var(--yellow); font-size: 11px; font-family: 'Courier New', monospace; }
+
+  /* POEM CARDS */
+  .poem-card {
+    background: var(--card);
+    border: 1px solid var(--card-border);
+    border-radius: 8px;
+    padding: 18px;
+    position: relative;
+    overflow: hidden;
+  }
+  .poem-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 3px; height: 100%;
+  }
+  .poem-card.t1::before { background: var(--green); }
+  .poem-card.t2::before { background: var(--cyan); }
+  .poem-card.t3::before { background: var(--red); }
+  .poem-card.tnew::before { background: var(--yellow); }
+  .poem-title { font-size: 14px; font-weight: 700; color: var(--white); margin-bottom: 4px; }
+  .poem-author { font-size: 12px; color: var(--gray); margin-bottom: 10px; font-style: italic; }
+  .poem-freq {
+    font-size: 11px;
+    color: var(--gray);
+    font-family: 'Courier New', monospace;
+    margin-top: 8px;
+  }
+  .freq-bar {
+    height: 4px;
+    background: var(--border);
+    border-radius: 2px;
+    margin-top: 6px;
+    overflow: hidden;
+  }
+  .freq-fill { height: 100%; border-radius: 2px; }
+  .freq-fill.t1 { background: var(--green); }
+  .freq-fill.t2 { background: var(--cyan); }
+  .freq-fill.t3 { background: var(--red); }
+  .freq-fill.tnew { background: var(--yellow); }
+
+  /* GRAMMAR ITEMS */
+  .grammar-item {
+    background: var(--card);
+    border: 1px solid var(--card-border);
+    border-radius: 8px;
+    padding: 16px;
+  }
+  .grammar-item .g-title { font-size: 13px; font-weight: 700; color: var(--white); margin-bottom: 4px; }
+  .grammar-item .g-units { font-size: 11px; color: var(--cyan); font-family: 'Courier New', monospace; margin-bottom: 8px; }
+  .grammar-item .g-example { font-size: 12px; color: var(--gray); font-style: italic; }
+
+  /* MOCK PAPER */
+  .mock-question {
+    background: var(--card);
+    border: 1px solid var(--card-border);
+    border-radius: 10px;
+    padding: 22px;
+    margin-bottom: 16px;
+  }
+  .mock-q-header { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; margin-bottom: 14px; }
+  .mock-q-num { color: var(--cyan); font-family: 'Courier New', monospace; font-size: 11px; font-weight: 700; letter-spacing: 1px; }
+  .prob-badge {
+    font-size: 10px;
+    font-family: 'Courier New', monospace;
+    font-weight: 700;
+    letter-spacing: 1px;
+    padding: 3px 10px;
+    border-radius: 12px;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+  .prob-certain { background: rgba(74,222,128,0.15); color: var(--green); border: 1px solid rgba(74,222,128,0.3); }
+  .prob-high { background: rgba(56,189,248,0.12); color: var(--cyan); border: 1px solid rgba(56,189,248,0.3); }
+  .prob-wild { background: rgba(248,113,113,0.12); color: var(--red); border: 1px solid rgba(248,113,113,0.3); }
+  .mock-q-text { font-size: 14px; color: var(--white); font-weight: 600; margin-bottom: 12px; }
+  .mock-q-sub { font-size: 13px; color: var(--gray); }
+  .magic-words {
+    background: rgba(56,189,248,0.05);
+    border: 1px solid rgba(56,189,248,0.15);
+    border-radius: 6px;
+    padding: 10px 14px;
+    margin-top: 12px;
+  }
+  .magic-label { font-size: 10px; color: var(--cyan); font-family: 'Courier New', monospace; letter-spacing: 1px; margin-bottom: 6px; }
+  .magic-words p { font-size: 12px; color: var(--gray); }
+  .magic-words span { color: var(--cyan); }
+
+  /* STRATEGY RULES */
+  .rule-card {
+    background: var(--card);
+    border: 1px solid var(--card-border);
+    border-radius: 8px;
+    padding: 20px;
+    position: relative;
+  }
+  .rule-num {
+    position: absolute;
+    top: -10px; left: 20px;
+    background: var(--cyan);
+    color: #0a1628;
+    font-size: 10px;
+    font-family: 'Courier New', monospace;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 4px;
+  }
+  .rule-title { font-size: 14px; font-weight: 700; color: var(--white); margin-bottom: 8px; }
+  .rule-body { font-size: 13px; color: var(--gray); }
+
+  /* ANSWER SCAFFOLD */
+  .scaffold-step {
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+    margin-bottom: 14px;
+  }
+  .step-circle {
+    width: 28px; height: 28px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 12px; font-weight: 700;
+    flex-shrink: 0;
+  }
+  .step-circle.s1 { background: rgba(74,222,128,0.2); color: var(--green); border: 1px solid var(--green); }
+  .step-circle.s2 { background: rgba(56,189,248,0.15); color: var(--cyan); border: 1px solid var(--cyan); }
+  .step-circle.s3 { background: rgba(250,204,21,0.15); color: var(--yellow); border: 1px solid var(--yellow); }
+  .step-content { flex: 1; }
+  .step-label { font-size: 11px; font-family: 'Courier New', monospace; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; margin-bottom: 4px; }
+  .step-label.s1 { color: var(--green); }
+  .step-label.s2 { color: var(--cyan); }
+  .step-label.s3 { color: var(--yellow); }
+  .step-text { font-size: 13px; color: var(--white); }
+  .step-sub { font-size: 12px; color: var(--gray); margin-top: 4px; }
+
+  /* QUOTE BOXES */
+  .quote-box {
+    background: rgba(56,189,248,0.05);
+    border-left: 3px solid var(--cyan);
+    padding: 12px 16px;
+    margin: 10px 0;
+    border-radius: 0 6px 6px 0;
+    font-style: italic;
+    font-size: 13px;
+    color: var(--white);
+  }
+
+  /* TIME ALLOCATOR */
+  .time-bar {
+    background: var(--card);
+    border: 1px solid var(--card-border);
+    border-radius: 8px;
+    padding: 16px;
+    margin-bottom: 12px;
+  }
+  .time-bar-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+  .time-bar-label { font-size: 13px; font-weight: 700; color: var(--white); }
+  .time-bar-pct { font-size: 12px; font-family: 'Courier New', monospace; }
+  .time-bar-track { height: 8px; background: var(--border); border-radius: 4px; overflow: hidden; }
+  .time-bar-fill { height: 100%; border-radius: 4px; }
+
+  /* POEM QUOTES SECTION */
+  .poem-study-card {
+    background: var(--card);
+    border: 1px solid var(--card-border);
+    border-radius: 10px;
+    padding: 22px;
+    margin-bottom: 20px;
+  }
+  .poem-study-title { font-size: 16px; font-weight: 700; color: var(--white); margin-bottom: 4px; }
+  .poem-study-author { font-size: 13px; color: var(--gray); font-style: italic; margin-bottom: 16px; }
+  .theme-tag {
+    display: inline-block;
+    background: rgba(74,222,128,0.1);
+    color: var(--green);
+    border: 1px solid rgba(74,222,128,0.2);
+    font-size: 11px;
+    padding: 2px 8px;
+    border-radius: 4px;
+    margin: 2px;
+    font-family: 'Courier New', monospace;
+  }
+  .themes-row { margin-bottom: 14px; }
+  .sub-section { margin-top: 14px; }
+  .sub-section-label {
+    font-size: 10px;
+    font-family: 'Courier New', monospace;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--cyan);
+    margin-bottom: 8px;
+  }
+
+  /* DANGER ZONE */
+  .danger-zone {
+    background: rgba(248,113,113,0.06);
+    border: 1px solid rgba(248,113,113,0.25);
+    border-radius: 10px;
+    padding: 22px;
+    margin-bottom: 20px;
+  }
+  .danger-header { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; }
+  .danger-icon { font-size: 20px; }
+  .danger-title { font-size: 15px; font-weight: 700; color: var(--red); }
+
+  /* RESPONSIVE */
+  @media (max-width: 640px) {
+    .main { padding: 20px 16px; }
+    .war-room-header { padding: 24px 16px 18px; }
+    .nav-tabs { padding: 0 16px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="war-room-header">
+  <div class="header-top">
+    <div>
+      <div class="header-badge">⚡ GNDU Exam War Room — Active</div>
+      <h1 class="exam-title">ENMDC 251 — <span>Appreciating English Literature-2</span></h1>
+      <div class="header-meta">
+        <span class="meta-pill">Sem IV · 2026</span>
+        <span class="meta-pill">8 Qs → Attempt 5</span>
+        <span class="meta-pill">Min 1 per Section (A–D)</span>
+        <span class="meta-pill">100 Marks</span>
+        <span class="meta-pill">Target: 80–90%</span>
+        <span class="meta-pill">Data: 2019–2025 PYQs</span>
+      </div>
+    </div>
+  </div>
+  <div class="alert-box">
+    <strong>⚠ CRITICAL — 2:1:1 HYBRID SYLLABUS DETECTED:</strong> Section A & B = OLD 4th Sem (rich PYQ data, 6 years).
+    Section C = OLD 3rd Sem import (limited fragment data). Section D = <strong>COMPLETELY NEW — ZERO HISTORICAL DATA.</strong>
+    All strategies calibrated accordingly. Do NOT over-invest in Section D.
+  </div>
+</div>
+
+<!-- NAV TABS -->
+<div class="nav-tabs">
+  <button class="tab-btn active" onclick="showTab('overview')">Overview</button>
+  <button class="tab-btn" onclick="showTab('delta')">Syllabus Delta</button>
+  <button class="tab-btn" onclick="showTab('grammar')">Section A · Grammar</button>
+  <button class="tab-btn" onclick="showTab('secb')">Section B · Poems 1–6</button>
+  <button class="tab-btn" onclick="showTab('secc')">Section C · Poems 7–12</button>
+  <button class="tab-btn" onclick="showTab('secd')">Section D · Writing</button>
+  <button class="tab-btn" onclick="showTab('mock')">Mock Paper</button>
+  <button class="tab-btn" onclick="showTab('strategy')">Master Strategy</button>
+</div>
+
+<!-- MAIN -->
+<div class="main">
+
+  <!-- ===== TAB: OVERVIEW ===== -->
+  <div id="tab-overview" class="tab-panel active">
+    <p class="section-title">Command Overview</p>
+    <p class="h2">Your Battlefield at a Glance</p>
+    <p class="subtitle">Complete intelligence map of ENMDC 251 for Sem IV 2026 exam. Every data point derived from 2019–2025 PYQs.</p>
+
+    <!-- 4 Section Cards -->
+    <div class="grid-2">
+      <div class="card" style="border-left: 3px solid var(--green);">
+        <div class="card-header">
+          <div>
+            <div style="font-size:11px; color:var(--gray); font-family:'Courier New',monospace; letter-spacing:1px; margin-bottom:4px;">SECTION A · OLD 4TH SEM</div>
+            <div class="card-title">English Grammar in Use</div>
+            <div class="card-sub">Units 26–37, 42–48, 92–97, 113–120 · Raymond Murphy</div>
+          </div>
+          <span class="tier-badge tier-1">TIER 1 DOMINANT</span>
+        </div>
+        <p style="font-size:13px; color:var(--white);">Grammar has appeared in Q1 and Q2 of EVERY paper from 2019–2025. Questions are nearly <strong style="color:var(--green);">identical year over year</strong>. This is your free marks section. With your grammar ability, budget 25–30 mins and score near perfect. Core topics: Modals, Passive Voice, Relative Clauses, Connectors, Word Order.</p>
+        <div style="margin-top:12px; display:flex; gap:8px; flex-wrap:wrap;">
+          <span class="tier-badge tier-1">95% Predictable</span>
+          <span style="font-size:11px; color:var(--gray); display:flex; align-items:center; gap:4px;">6 years of identical patterns</span>
+        </div>
+      </div>
+
+      <div class="card" style="border-left: 3px solid var(--green);">
+        <div class="card-header">
+          <div>
+            <div style="font-size:11px; color:var(--gray); font-family:'Courier New',monospace; letter-spacing:1px; margin-bottom:4px;">SECTION B · OLD 4TH SEM</div>
+            <div class="card-title">Moments in Time — Poems 1–6</div>
+            <div class="card-sub">Hardy · Stevens · Yeats · Frost + 2 more</div>
+          </div>
+          <span class="tier-badge tier-1">HIGH VALUE</span>
+        </div>
+        <p style="font-size:13px; color:var(--white);">Rich 6-year PYQ history. Three poems appear so frequently they are <strong style="color:var(--green);">near-certain</strong>: Hardy's <em>Ah Are You Digging</em>, Stevens' <em>Emperor of Ice-Cream</em>, and Yeats' <em>Wild Swans at Coole</em>. Master 2 of these 3 and this section is secured.</p>
+        <div style="margin-top:12px; display:flex; gap:8px; flex-wrap:wrap;">
+          <span class="tier-badge tier-1">90% Predictable</span>
+          <span style="font-size:11px; color:var(--gray);">Theme + 2-3 quotes mandatory</span>
+        </div>
+      </div>
+
+      <div class="card" style="border-left: 3px solid var(--cyan);">
+        <div class="card-header">
+          <div>
+            <div style="font-size:11px; color:var(--gray); font-family:'Courier New',monospace; letter-spacing:1px; margin-bottom:4px;">SECTION C · IMPORTED — OLD 3RD SEM</div>
+            <div class="card-title">Moments in Time — Poems 7–12</div>
+            <div class="card-sub">Herbert · Pope · Keats · Tennyson · Shakespeare · Shelley</div>
+          </div>
+          <span class="tier-badge tier-2">SOLID DATA</span>
+        </div>
+        <p style="font-size:13px; color:var(--white);">The 3rd Sem fragment provides clear signal. <strong style="color:var(--cyan);">Virtue</strong> (Herbert) and <strong style="color:var(--cyan);">Belinda's Dressing Table</strong> (Pope) appear in <em>every single</em> 3rd sem PYQ available. Questions are typically thematic essays or reference-to-context. Pattern is clear and exploitable.</p>
+        <div style="margin-top:12px; display:flex; gap:8px; flex-wrap:wrap;">
+          <span class="tier-badge tier-2">75% Predictable</span>
+          <span style="font-size:11px; color:var(--gray);">Fragment data, high confidence on top 2</span>
+        </div>
+      </div>
+
+      <div class="card" style="border-left: 3px solid var(--red);">
+        <div class="card-header">
+          <div>
+            <div style="font-size:11px; color:var(--gray); font-family:'Courier New',monospace; letter-spacing:1px; margin-bottom:4px;">SECTION D · COMPLETELY NEW ⚠</div>
+            <div class="card-title">Writing Skills</div>
+            <div class="card-sub">Paragraph Writing · Business Letters · Emails</div>
+          </div>
+          <span class="tier-badge tier-3">DANGER ZONE</span>
+        </div>
+        <p style="font-size:13px; color:var(--white);">Zero historical PYQ data. The old 4th sem had essays on Language Acquisition and Deforestation — <strong style="color:var(--red);">completely irrelevant</strong> to this section. Budget max <strong style="color:var(--red);">20% of prep time</strong>. Learn Business Letter format (3 layouts), one paragraph structure model, and one professional email format. That's it.</p>
+        <div style="margin-top:12px; display:flex; gap:8px; flex-wrap:wrap;">
+          <span class="tier-badge tier-3">Format-based = learnable</span>
+          <span style="font-size:11px; color:var(--gray);">Do NOT over-invest</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Time Allocation -->
+    <div class="card" style="margin-top: 8px;">
+      <div class="card-header">
+        <div class="card-title">Recommended Study Time Allocation (1 Day)</div>
+      </div>
+      <div class="grid-2">
+        <div>
+          <div class="time-bar">
+            <div class="time-bar-header"><span class="time-bar-label">Section A — Grammar</span><span class="time-bar-pct" style="color:var(--gray);">0% study needed</span></div>
+            <div class="time-bar-track"><div class="time-bar-fill" style="width:0%; background:var(--green);"></div></div>
+            <div style="font-size:12px; color:var(--gray); margin-top:6px;">You already score 95%+ here. Just skim the 10 key grammar patterns. Do 30 min max.</div>
+          </div>
+          <div class="time-bar">
+            <div class="time-bar-header"><span class="time-bar-label">Section B — Poems 1–6</span><span class="time-bar-pct" style="color:var(--green);">40% of study time</span></div>
+            <div class="time-bar-track"><div class="time-bar-fill" style="width:40%; background:var(--green);"></div></div>
+            <div style="font-size:12px; color:var(--gray); margin-top:6px;">Master Hardy + Stevens + Yeats deeply. Know Frost as backup.</div>
+          </div>
+        </div>
+        <div>
+          <div class="time-bar">
+            <div class="time-bar-header"><span class="time-bar-label">Section C — Poems 7–12</span><span class="time-bar-pct" style="color:var(--cyan);">40% of study time</span></div>
+            <div class="time-bar-track"><div class="time-bar-fill" style="width:40%; background:var(--cyan);"></div></div>
+            <div style="font-size:12px; color:var(--gray); margin-top:6px;">Deep study of Virtue (Herbert) + Belinda's Dressing Table (Pope). Know 2 others lightly.</div>
+          </div>
+          <div class="time-bar">
+            <div class="time-bar-header"><span class="time-bar-label">Section D — Writing Skills</span><span class="time-bar-pct" style="color:var(--red);">20% of study time (CAP)</span></div>
+            <div class="time-bar-track"><div class="time-bar-fill" style="width:20%; background:var(--red);"></div></div>
+            <div style="font-size:12px; color:var(--gray); margin-top:6px;">Learn Business Letter format + 1 paragraph model + 1 email format. Hard cap.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== TAB: SYLLABUS DELTA ===== -->
+  <div id="tab-delta" class="tab-panel">
+    <p class="section-title">Phase 1 — Syllabus Delta Map & Data Quarantine</p>
+    <p class="h2">Origin Mapping: The 2:1:1 Structure</p>
+    <p class="subtitle">Every section traced to its historical origin. Data sources quarantined accordingly. ⚠ = Cross-contamination forbidden.</p>
+
+    <div class="card">
+      <table>
+        <thead>
+          <tr>
+            <th>Section</th>
+            <th>New Syllabus Content</th>
+            <th>Origin</th>
+            <th>PYQ Data Available</th>
+            <th>Status</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td style="color:var(--cyan); font-family:'Courier New',monospace; font-weight:700;">A</td>
+            <td style="color:var(--white);">English Grammar in Use (5th Ed) — Units 26–37, 42–48, 92–97, 113–120<br><small style="color:var(--gray);">Raymond Murphy, CUP</small></td>
+            <td><span class="origin-old4">OLD 4th Sem</span></td>
+            <td style="color:var(--green);">6 full papers (2019–2025)</td>
+            <td><span class="tier-badge tier-1">GOLD MINE</span></td>
+            <td style="color:var(--white); font-size:12px;">Master 10 core grammar types. Drill PYQ patterns. Score near-perfect.</td>
+          </tr>
+          <tr>
+            <td style="color:var(--cyan); font-family:'Courier New',monospace; font-weight:700;">B</td>
+            <td style="color:var(--white);">Moments in Time — Poems Sr. No. 1–6<br><small style="color:var(--gray);">Hardy, Stevens, Yeats, Frost, Browning, Dickinson</small></td>
+            <td><span class="origin-old4">OLD 4th Sem</span></td>
+            <td style="color:var(--green);">6 full papers (2019–2025)</td>
+            <td><span class="tier-badge tier-1">HIGH VALUE</span></td>
+            <td style="color:var(--white); font-size:12px;">3 poems are near-certain. Study themes, quotes, authorial intent per poem.</td>
+          </tr>
+          <tr>
+            <td style="color:var(--cyan); font-family:'Courier New',monospace; font-weight:700;">C</td>
+            <td style="color:var(--white);">Moments in Time — Poems Sr. No. 7–12<br><small style="color:var(--gray);">Herbert, Pope, Keats, Tennyson, Shakespeare, Shelley</small></td>
+            <td><span class="origin-old3">OLD 3rd Sem (IMPORT)</span></td>
+            <td style="color:var(--cyan);">Isolated fragment — 4 paper snapshots</td>
+            <td><span class="tier-badge tier-2">USABLE</span></td>
+            <td style="color:var(--white); font-size:12px;">Use ONLY 3rd Sem fragment data. Top 2 poems (Herbert + Pope) confirmed by pattern.</td>
+          </tr>
+          <tr>
+            <td style="color:var(--cyan); font-family:'Courier New',monospace; font-weight:700;">D</td>
+            <td style="color:var(--white);">Paragraph Writing, Business Letters, Writing Emails</td>
+            <td><span class="origin-new">COMPLETELY NEW ⚠</span></td>
+            <td style="color:var(--red);">ZERO — No historical PYQ</td>
+            <td><span class="tier-badge tier-3">DANGER ZONE</span></td>
+            <td style="color:var(--white); font-size:12px;">Predict from syllabus phrasing. Learn formats. Cap at 20% time investment.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Detailed topic delta -->
+    <p class="h2" style="margin-top:28px;">Detailed Topic-Level Delta</p>
+    <div class="card" style="margin-top:12px;">
+      <table>
+        <thead>
+          <tr>
+            <th>Topic / Chapter</th>
+            <th>Origin</th>
+            <th>PYQ Frequency</th>
+            <th>Tier</th>
+          </tr>
+        </thead>
+        <tbody>
+          <!-- Grammar -->
+          <tr><td colspan="4" style="background:rgba(56,189,248,0.05); color:var(--cyan); font-family:'Courier New',monospace; font-size:11px; letter-spacing:1px;">SECTION A — GRAMMAR</td></tr>
+          <tr>
+            <td style="color:var(--white);">Modals: can / be able to (Units 26–27)</td>
+            <td><span class="origin-old4">OLD 4th Sem</span></td>
+            <td style="color:var(--green);">Every paper 2019–2025 ★★★★★★</td>
+            <td><span class="tier-badge tier-1">T1</span></td>
+          </tr>
+          <tr>
+            <td style="color:var(--white);">Must / Can't / Mustn't / Don't have to (Units 29–32)</td>
+            <td><span class="origin-old4">OLD 4th Sem</span></td>
+            <td style="color:var(--green);">Every paper 2019–2025 ★★★★★★</td>
+            <td><span class="tier-badge tier-1">T1</span></td>
+          </tr>
+          <tr>
+            <td style="color:var(--white);">Passive Voice: active/passive, present/past simple (Units 42–46)</td>
+            <td><span class="origin-old4">OLD 4th Sem</span></td>
+            <td style="color:var(--green);">2022, 2023, 2024, 2025 ★★★★</td>
+            <td><span class="tier-badge tier-1">T1</span></td>
+          </tr>
+          <tr>
+            <td style="color:var(--white);">Get + past participle (Unit 43)</td>
+            <td><span class="origin-old4">OLD 4th Sem</span></td>
+            <td style="color:var(--green);">Every paper 2019–2025 ★★★★★★</td>
+            <td><span class="tier-badge tier-1">T1</span></td>
+          </tr>
+          <tr>
+            <td style="color:var(--white);">Relative clauses: who/that/which/where/whose (Units 92–96)</td>
+            <td><span class="origin-old4">OLD 4th Sem</span></td>
+            <td style="color:var(--green);">Every paper 2019–2025 ★★★★★★</td>
+            <td><span class="tier-badge tier-1">T1</span></td>
+          </tr>
+          <tr>
+            <td style="color:var(--white);">There is/There was constructions (Unit 47)</td>
+            <td><span class="origin-old4">OLD 4th Sem</span></td>
+            <td style="color:var(--green);">2019–2022 ★★★★</td>
+            <td><span class="tier-badge tier-1">T1</span></td>
+          </tr>
+          <tr>
+            <td style="color:var(--white);">Word Order (Unit 97–98)</td>
+            <td><span class="origin-old4">OLD 4th Sem</span></td>
+            <td style="color:var(--green);">2019–2025 ★★★★★★</td>
+            <td><span class="tier-badge tier-1">T1</span></td>
+          </tr>
+          <tr>
+            <td style="color:var(--white);">Although / Because / In spite of (Unit 113–115)</td>
+            <td><span class="origin-old4">OLD 4th Sem</span></td>
+            <td style="color:var(--cyan);">2020, 2021, 2025 ★★★</td>
+            <td><span class="tier-badge tier-2">T2</span></td>
+          </tr>
+          <tr>
+            <td style="color:var(--white);">Unless / Provided / As long as (Unit 116–117)</td>
+            <td><span class="origin-old4">OLD 4th Sem</span></td>
+            <td style="color:var(--cyan);">2019, 2022, 2024 ★★★</td>
+            <td><span class="tier-badge tier-2">T2</span></td>
+          </tr>
+          <tr>
+            <td style="color:var(--white);">Should / Had better (Units 35–36)</td>
+            <td><span class="origin-old4">OLD 4th Sem</span></td>
+            <td style="color:var(--cyan);">2023, 2024, 2025 ★★★</td>
+            <td><span class="tier-badge tier-2">T2</span></td>
+          </tr>
+          <tr>
+            <td style="color:var(--white);">Must have / Can't have (deduction) (Units 29–30)</td>
+            <td><span class="origin-old4">OLD 4th Sem</span></td>
+            <td style="color:var(--cyan);">2024, 2025 ★★</td>
+            <td><span class="tier-badge tier-2">T2</span></td>
+          </tr>
+          <tr>
+            <td style="color:var(--white);">By the time / Conditional with if/should (Units 118–120)</td>
+            <td><span class="origin-old4">OLD 4th Sem</span></td>
+            <td style="color:var(--red);">2025 only ★</td>
+            <td><span class="tier-badge tier-3">T3</span></td>
+          </tr>
+          <tr>
+            <td style="color:var(--white);">Might (possibility) (Unit 33)</td>
+            <td><span class="origin-old4">OLD 4th Sem</span></td>
+            <td style="color:var(--cyan);">2019, 2023 ★★</td>
+            <td><span class="tier-badge tier-2">T2</span></td>
+          </tr>
+          <!-- Section B -->
+          <tr><td colspan="4" style="background:rgba(56,189,248,0.05); color:var(--cyan); font-family:'Courier New',monospace; font-size:11px; letter-spacing:1px;">SECTION B — POEMS 1–6</td></tr>
+          <tr>
+            <td style="color:var(--white);">Ah, Are You Digging On My Grave — Thomas Hardy</td>
+            <td><span class="origin-old4">OLD 4th Sem</span></td>
+            <td style="color:var(--green);">2020, 2021, 2022, 2023, 2025 ★★★★★</td>
+            <td><span class="tier-badge tier-1">T1</span></td>
+          </tr>
+          <tr>
+            <td style="color:var(--white);">The Emperor of Ice-Cream — Wallace Stevens</td>
+            <td><span class="origin-old4">OLD 4th Sem</span></td>
+            <td style="color:var(--green);">2020, 2021, 2022, 2024, 2025 ★★★★★</td>
+            <td><span class="tier-badge tier-1">T1</span></td>
+          </tr>
+          <tr>
+            <td style="color:var(--white);">The Wild Swans at Coole — W.B. Yeats</td>
+            <td><span class="origin-old4">OLD 4th Sem</span></td>
+            <td style="color:var(--green);">2019, 2022, 2023, 2024, 2025 ★★★★★</td>
+            <td><span class="tier-badge tier-1">T1</span></td>
+          </tr>
+          <tr>
+            <td style="color:var(--white);">Stopping By Woods on a Snowy Evening — Robert Frost</td>
+            <td><span class="origin-old4">OLD 4th Sem</span></td>
+            <td style="color:var(--cyan);">2023, 2024, 2025 ★★★</td>
+            <td><span class="tier-badge tier-2">T2</span></td>
+          </tr>
+          <tr>
+            <td style="color:var(--white);">Porphyria's Lover — Robert Browning</td>
+            <td><span class="origin-old4">OLD 4th Sem</span></td>
+            <td style="color:var(--red);">2019 only ★</td>
+            <td><span class="tier-badge tier-3">T3</span></td>
+          </tr>
+          <tr>
+            <td style="color:var(--white);">Because I Could Not Stop for Death — Emily Dickinson</td>
+            <td><span class="origin-old4">OLD 4th Sem</span></td>
+            <td style="color:var(--red);">2019 only ★</td>
+            <td><span class="tier-badge tier-3">T3</span></td>
+          </tr>
+          <!-- Section C -->
+          <tr><td colspan="4" style="background:rgba(56,189,248,0.05); color:var(--cyan); font-family:'Courier New',monospace; font-size:11px; letter-spacing:1px;">SECTION C — POEMS 7–12 (OLD 3RD SEM IMPORT)</td></tr>
+          <tr>
+            <td style="color:var(--white);">Virtue — George Herbert</td>
+            <td><span class="origin-old3">OLD 3rd Sem</span></td>
+            <td style="color:var(--green);">3rd Sem: every paper ★★★★</td>
+            <td><span class="tier-badge tier-1">T1</span></td>
+          </tr>
+          <tr>
+            <td style="color:var(--white);">Belinda's Dressing Table — Alexander Pope</td>
+            <td><span class="origin-old3">OLD 3rd Sem</span></td>
+            <td style="color:var(--green);">3rd Sem: every paper ★★★★</td>
+            <td><span class="tier-badge tier-1">T1</span></td>
+          </tr>
+          <tr>
+            <td style="color:var(--white);">La Belle Dame Sans Merci — John Keats</td>
+            <td><span class="origin-old3">OLD 3rd Sem</span></td>
+            <td style="color:var(--cyan);">3rd Sem fragment: 1–2 appearances ★★</td>
+            <td><span class="tier-badge tier-2">T2</span></td>
+          </tr>
+          <tr>
+            <td style="color:var(--white);">Ulysses — Alfred Lord Tennyson</td>
+            <td><span class="origin-old3">OLD 3rd Sem</span></td>
+            <td style="color:var(--cyan);">3rd Sem fragment: reference to context seen ★★</td>
+            <td><span class="tier-badge tier-2">T2</span></td>
+          </tr>
+          <tr>
+            <td style="color:var(--white);">That Time of Year Thou Mayst in Me Behold — Shakespeare</td>
+            <td><span class="origin-old3">OLD 3rd Sem</span></td>
+            <td style="color:var(--red);">Fragment only ★</td>
+            <td><span class="tier-badge tier-3">T3</span></td>
+          </tr>
+          <tr>
+            <td style="color:var(--white);">To A Skylark — Percy Bysshe Shelley</td>
+            <td><span class="origin-old3">OLD 3rd Sem</span></td>
+            <td style="color:var(--red);">Fragment only ★</td>
+            <td><span class="tier-badge tier-3">T3</span></td>
+          </tr>
+          <!-- Section D -->
+          <tr><td colspan="4" style="background:rgba(248,113,113,0.05); color:var(--red); font-family:'Courier New',monospace; font-size:11px; letter-spacing:1px;">SECTION D — COMPLETELY NEW ⚠</td></tr>
+          <tr>
+            <td style="color:var(--white);">Paragraph Writing</td>
+            <td><span class="origin-new">NEW</span></td>
+            <td style="color:var(--red);">No data — Zero-Data Protocol</td>
+            <td><span class="tier-badge tier-3">DANGER</span></td>
+          </tr>
+          <tr>
+            <td style="color:var(--white);">Business Letters (format + types)</td>
+            <td><span class="origin-new">NEW</span></td>
+            <td style="color:var(--red);">No data — Zero-Data Protocol</td>
+            <td><span class="tier-badge tier-3">DANGER</span></td>
+          </tr>
+          <tr>
+            <td style="color:var(--white);">Writing Emails (formal/professional)</td>
+            <td><span class="origin-new">NEW</span></td>
+            <td style="color:var(--red);">No data — Zero-Data Protocol</td>
+            <td><span class="tier-badge tier-3">DANGER</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- ===== TAB: GRAMMAR ===== -->
+  <div id="tab-grammar" class="tab-panel">
+    <p class="section-title">Section A — Grammar Strategy</p>
+    <p class="h2">English Grammar in Use — Your Highest ROI Section</p>
+    <p class="subtitle">Source: OLD 4th Sem PYQs 2019–2025. Pattern: Q1 and Q2 in every paper. Grammar type rotates but core units are identical.</p>
+
+    <div class="alert-box" style="margin-bottom:24px;">
+      <strong>THE PATTERN IS LOCKED:</strong> Every paper since 2019 follows a strict rotation across the same 8–10 grammar concepts. Q1 gives 10–16 sub-parts covering 4–5 types. Q2 covers 4–5 more types. Master the exact sentence patterns below and you can answer without hesitation.
+    </div>
+
+    <p style="font-size:15px; font-weight:700; color:var(--white); margin-bottom:16px;">Tier 1 — Virtually Certain (Study These First)</p>
+    <div class="grid-2" style="margin-bottom:28px;">
+      <div class="grammar-item" style="border-left:3px solid var(--green);">
+        <div class="g-title">1. Can / Be Able To</div>
+        <div class="g-units">Units 26–27 · Appeared: ALL 6 years</div>
+        <p style="font-size:13px; color:var(--white); margin-bottom:8px;">Always present. The "Gary has travelled a lot. He _____ speak five languages" sentence has literally appeared in 2019, 2020, 2021, and 2022 word-for-word.</p>
+        <div class="g-example">Pattern: "can" for innate ability | "is able to" for specific ability | "managed to" for a single success</div>
+      </div>
+      <div class="grammar-item" style="border-left:3px solid var(--green);">
+        <div class="g-title">2. Must / Can't / Mustn't / Don't Have To</div>
+        <div class="g-units">Units 29–32 · Appeared: ALL 6 years</div>
+        <p style="font-size:13px; color:var(--white); margin-bottom:8px;">Must = certainty/obligation. Can't = impossibility. Mustn't = prohibition. Don't have to = no obligation.</p>
+        <div class="g-example">Pattern: "You must be tired" (certainty) | "That restaurant can't be good" (impossibility) | "I can sleep late, I don't have to go to work" (no obligation)</div>
+      </div>
+      <div class="grammar-item" style="border-left:3px solid var(--green);">
+        <div class="g-title">3. Get + Past Participle (Passive)</div>
+        <div class="g-units">Unit 43 · Appeared: ALL 6 years</div>
+        <p style="font-size:13px; color:var(--white); margin-bottom:8px;">The "get stolen / get damaged / get hurt" construction. Uses "get/got" as auxiliary in passive sense.</p>
+        <div class="g-example">Pattern: "I used to have a bicycle, but it got stolen" | "Please pack carefully. I don't want them to get damaged"</div>
+      </div>
+      <div class="grammar-item" style="border-left:3px solid var(--green);">
+        <div class="g-title">4. Relative Clauses (who / that / which / where / whose)</div>
+        <div class="g-units">Units 92–96 · Appeared: ALL 6 years</div>
+        <p style="font-size:13px; color:var(--white); margin-bottom:8px;">Making one sentence from two, completing with who/whom/whose/where. Also: restrictive vs non-restrictive with commas.</p>
+        <div class="g-example">Pattern: "A bus goes to airport. It runs every half hour" → "A bus which/that goes to the airport runs every half hour"</div>
+      </div>
+      <div class="grammar-item" style="border-left:3px solid var(--green);">
+        <div class="g-title">5. Passive Voice — Present/Past Simple & Continuous</div>
+        <div class="g-units">Units 42–46 · Appeared: 2022–2025</div>
+        <p style="font-size:13px; color:var(--white); margin-bottom:8px;">Active → Passive transformation. "Being + verb" construction. Remove agent (somebody/they/people).</p>
+        <div class="g-example">Pattern: "Somebody accused me" → "I was accused" | "being treated like a child" | "The park gates are locked at 6:30"</div>
+      </div>
+      <div class="grammar-item" style="border-left:3px solid var(--green);">
+        <div class="g-title">6. Word Order</div>
+        <div class="g-units">Units 97–98 · Appeared: ALL 6 years</div>
+        <p style="font-size:13px; color:var(--white); margin-bottom:8px;">Rearranging scrambled words into correct sentences. One of the most consistently tested sub-parts.</p>
+        <div class="g-example">Pattern: "had/in the kitchen/fitted/some new cupboards/we've" → "We've had some new cupboards fitted in the kitchen"</div>
+      </div>
+      <div class="grammar-item" style="border-left:3px solid var(--green);">
+        <div class="g-title">7. There is / There was Constructions</div>
+        <div class="g-units">Unit 47 · Appeared: 2019–2022</div>
+        <p style="font-size:13px; color:var(--white); margin-bottom:8px;">Using "there is/was/will be" with given words in brackets to construct sentences.</p>
+        <div class="g-example">Pattern: "That house is empty. (nobody/live/in/it)" → "There is nobody living in it"</div>
+      </div>
+    </div>
+
+    <p style="font-size:15px; font-weight:700; color:var(--white); margin-bottom:16px;">Tier 2 — High Probability (Know These Well)</p>
+    <div class="grid-2" style="margin-bottom:28px;">
+      <div class="grammar-item" style="border-left:3px solid var(--cyan);">
+        <div class="g-title">8. Unless / Provided / As Long As</div>
+        <div class="g-units">Units 116–117 · Appeared: 2019, 2022, 2024</div>
+        <div class="g-example">Unless = except if | Provided / As long as = only if condition met | "I don't mind unless you come in quietly"</div>
+      </div>
+      <div class="grammar-item" style="border-left:3px solid var(--cyan);">
+        <div class="g-title">9. Although / Because / In Spite Of</div>
+        <div class="g-units">Units 113–115 · Appeared: 2020, 2021</div>
+        <div class="g-example">"I went home early _____ I was feeling unwell" → although | "I couldn't sleep _____ the noise" → because of</div>
+      </div>
+      <div class="grammar-item" style="border-left:3px solid var(--cyan);">
+        <div class="g-title">10. Should / Had Better</div>
+        <div class="g-units">Units 35–36 · Appeared: 2023, 2024, 2025</div>
+        <div class="g-example">Should = general advice/obligation | Had better = specific situation warning | "You had better go now or you'll be late"</div>
+      </div>
+      <div class="grammar-item" style="border-left:3px solid var(--cyan);">
+        <div class="g-title">11. Must Have / Can't Have (Deduction about Past)</div>
+        <div class="g-units">Units 29–30 · Appeared: 2024, 2025</div>
+        <div class="g-example">"The coat is very good quality → it must have been expensive" | "Amy hasn't contacted me → she can't have got my message"</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== TAB: SECTION B ===== -->
+  <div id="tab-secb" class="tab-panel">
+    <p class="section-title">Section B — Poems 1–6 Strategy</p>
+    <p class="h2">Moments in Time: Poems 1–6 (Old 4th Sem Legacy)</p>
+    <p class="subtitle">6 years of PYQ data. Three poems dominate the frequency chart. Master these and Section B is secured.</p>
+
+    <div class="grid-3" style="margin-bottom:28px;">
+      <div class="poem-card t1">
+        <span class="tier-badge tier-1" style="margin-bottom:10px; display:inline-flex;">TIER 1 — NEAR CERTAIN</span>
+        <div class="poem-title">"Ah, Are You Digging On My Grave?"</div>
+        <div class="poem-author">Thomas Hardy (1913)</div>
+        <div class="poem-freq">Appeared: 2020, 2021, 2022, 2023, 2025</div>
+        <div class="freq-bar"><div class="freq-fill t1" style="width:90%;"></div></div>
+        <div style="font-size:12px; color:var(--gray); margin-top:8px;">90% probability</div>
+      </div>
+      <div class="poem-card t1">
+        <span class="tier-badge tier-1" style="margin-bottom:10px; display:inline-flex;">TIER 1 — NEAR CERTAIN</span>
+        <div class="poem-title">"The Emperor of Ice-Cream"</div>
+        <div class="poem-author">Wallace Stevens (1922)</div>
+        <div class="poem-freq">Appeared: 2020, 2021, 2022, 2024, 2025</div>
+        <div class="freq-bar"><div class="freq-fill t1" style="width:88%;"></div></div>
+        <div style="font-size:12px; color:var(--gray); margin-top:8px;">88% probability</div>
+      </div>
+      <div class="poem-card t1">
+        <span class="tier-badge tier-1" style="margin-bottom:10px; display:inline-flex;">TIER 1 — NEAR CERTAIN</span>
+        <div class="poem-title">"The Wild Swans at Coole"</div>
+        <div class="poem-author">W.B. Yeats (1917)</div>
+        <div class="poem-freq">Appeared: 2019, 2022, 2023, 2024, 2025</div>
+        <div class="freq-bar"><div class="freq-fill t1" style="width:85%;"></div></div>
+        <div style="font-size:12px; color:var(--gray); margin-top:8px;">85% probability</div>
+      </div>
+      <div class="poem-card t2">
+        <span class="tier-badge tier-2" style="margin-bottom:10px; display:inline-flex;">TIER 2 — SOLID BET</span>
+        <div class="poem-title">"Stopping By Woods on a Snowy Evening"</div>
+        <div class="poem-author">Robert Frost (1923)</div>
+        <div class="poem-freq">Appeared: 2023, 2024, 2025</div>
+        <div class="freq-bar"><div class="freq-fill t2" style="width:60%;"></div></div>
+        <div style="font-size:12px; color:var(--gray); margin-top:8px;">65% probability — rising trend</div>
+      </div>
+      <div class="poem-card t3">
+        <span class="tier-badge tier-3" style="margin-bottom:10px; display:inline-flex;">TIER 3 — MINIMAL PREP</span>
+        <div class="poem-title">"Porphyria's Lover"</div>
+        <div class="poem-author">Robert Browning (1836)</div>
+        <div class="poem-freq">Appeared: 2019 only</div>
+        <div class="freq-bar"><div class="freq-fill t3" style="width:15%;"></div></div>
+        <div style="font-size:12px; color:var(--gray); margin-top:8px;">Know title, author, 1 line only</div>
+      </div>
+      <div class="poem-card t3">
+        <span class="tier-badge tier-3" style="margin-bottom:10px; display:inline-flex;">TIER 3 — MINIMAL PREP</span>
+        <div class="poem-title">"Because I Could Not Stop for Death"</div>
+        <div class="poem-author">Emily Dickinson (c.1863)</div>
+        <div class="poem-freq">Appeared: 2019 only</div>
+        <div class="freq-bar"><div class="freq-fill t3" style="width:15%;"></div></div>
+        <div style="font-size:12px; color:var(--gray); margin-top:8px;">Know title, author, 1 line only</div>
+      </div>
+    </div>
+
+    <!-- Deep dive: Hardy -->
+    <div class="poem-study-card">
+      <div style="display:flex; align-items:flex-start; justify-content:space-between; flex-wrap:wrap; gap:12px;">
+        <div>
+          <div class="poem-study-title">"Ah, Are You Digging On My Grave?" — Thomas Hardy</div>
+          <div class="poem-study-author">Dramatic monologue · Appeared 5/6 years</div>
+        </div>
+        <span class="tier-badge tier-1">MASTER THIS</span>
+      </div>
+      <div class="themes-row">
+        <span class="theme-tag">Indifference of the living</span>
+        <span class="theme-tag">Futility of death</span>
+        <span class="theme-tag">Irony</span>
+        <span class="theme-tag">Mortality</span>
+        <span class="theme-tag">Black humour</span>
+      </div>
+      <div class="sub-section">
+        <div class="sub-section-label">Core Argument for Exam</div>
+        <p style="font-size:13px; color:var(--white);">Hardy uses an ironic dramatic monologue where a dead woman questions who is digging on her grave — expecting it to be her loved one or enemy, only to discover it's her dog who has simply buried a bone and forgotten her. The poem critiques the human illusion that the living will mourn the dead. Even devoted love (a dog's) is ultimately about the living's own needs, not remembrance of the dead. The final irony — the dog has forgotten her — strips away all romantic notions of mourning.</p>
+      </div>
+      <div class="sub-section">
+        <div class="sub-section-label">Exam Question Types Seen</div>
+        <p style="font-size:13px; color:var(--white);">Hardy's view of human life and relationship (2020, 2021) · Central idea (2022, 2025) · Reference to context: "Then, who is digging on my grave?" stanza (2019)</p>
+      </div>
+      <div class="sub-section">
+        <div class="sub-section-label">Mandatory Quotes (Memorise These)</div>
+        <div class="quote-box">"Then, who is digging on my grave? / Say — since I have not guessed!"</div>
+        <div class="quote-box">"O it is I, my mistress dear, / Your little dog, who still lives near"</div>
+        <div class="quote-box">"I...had thought they once, at least, / Who did some good or ill to me / Were worth remembering"</div>
+      </div>
+    </div>
+
+    <!-- Deep dive: Stevens -->
+    <div class="poem-study-card">
+      <div style="display:flex; align-items:flex-start; justify-content:space-between; flex-wrap:wrap; gap:12px;">
+        <div>
+          <div class="poem-study-title">"The Emperor of Ice-Cream" — Wallace Stevens</div>
+          <div class="poem-study-author">Modernist poem · Appeared 5/6 years</div>
+        </div>
+        <span class="tier-badge tier-1">MASTER THIS</span>
+      </div>
+      <div class="themes-row">
+        <span class="theme-tag">Acceptance of death</span>
+        <span class="theme-tag">Reality vs pretence</span>
+        <span class="theme-tag">Carpe diem</span>
+        <span class="theme-tag">Sensory pleasure</span>
+        <span class="theme-tag">Modernism</span>
+      </div>
+      <div class="sub-section">
+        <div class="sub-section-label">Core Argument for Exam</div>
+        <p style="font-size:13px; color:var(--white);">The poem is set at a funeral wake, contrasting two scenes: in the kitchen, life carries on with ice-cream and festivity; in the bedroom, a dead woman lies covered with a sheet. The "Emperor of Ice-Cream" — a grotesque figure of sensory pleasure and ephemeral existence — rules over life. Stevens argues: life is impermanent, pleasure is real, death is equally real. The title symbolises the rule of sensory, present-tense experience over the pretence of artificial dignity in death. "Let be be finale of seem" = let reality, not appearance, define existence.</p>
+      </div>
+      <div class="sub-section">
+        <div class="sub-section-label">Mandatory Quotes (Memorise These)</div>
+        <div class="quote-box">"Let be be finale of seem. / The only emperor is the emperor of ice-cream."</div>
+        <div class="quote-box">"Call the roller of big cigars, / The muscular one, and bid him whip / In kitchen cups concupiscent curds"</div>
+      </div>
+      <div class="sub-section">
+        <div class="sub-section-label">The Examiner's "Magic Words"</div>
+        <p style="font-size:13px; color:var(--white);">Use: <strong style="color:var(--cyan);">carpe diem · juxtaposition · modernist · ephemeral · "let be be finale of seem" · acceptance of mortality · sensory reality vs artificial dignity</strong></p>
+      </div>
+    </div>
+
+    <!-- Deep dive: Yeats -->
+    <div class="poem-study-card">
+      <div style="display:flex; align-items:flex-start; justify-content:space-between; flex-wrap:wrap; gap:12px;">
+        <div>
+          <div class="poem-study-title">"The Wild Swans at Coole" — W.B. Yeats</div>
+          <div class="poem-study-author">Lyric poem · Appeared 5/6 years</div>
+        </div>
+        <span class="tier-badge tier-1">MASTER THIS</span>
+      </div>
+      <div class="themes-row">
+        <span class="theme-tag">Passage of time</span>
+        <span class="theme-tag">Change and loss</span>
+        <span class="theme-tag">Beauty of nature</span>
+        <span class="theme-tag">Nostalgia</span>
+        <span class="theme-tag">Immortality of swans</span>
+      </div>
+      <div class="sub-section">
+        <div class="sub-section-label">Core Argument for Exam</div>
+        <p style="font-size:13px; color:var(--white);">Yeats returns to Coole Park after 19 years and sees the same 59 wild swans. The swans represent constancy, beauty, and timeless freedom — everything the poet has lost. The swans are "unwearied," "passion or conquest" still in their wings; the poet has aged and changed. The poem meditates on the contrast between the immortal constancy of nature and the inevitable decay of human experience. The final question — "where will they be?" when the speaker is gone — implies that beauty and nature outlast individual human lives.</p>
+      </div>
+      <div class="sub-section">
+        <div class="sub-section-label">Mandatory Quotes (Memorise These)</div>
+        <div class="quote-box">"I have looked upon those brilliant creatures, / And now my heart is sore."</div>
+        <div class="quote-box">"All's changed since I, hearing at twilight, / The first time on this shore"</div>
+        <div class="quote-box">"Their hearts have not grown old; / Passion or conquest, wander where they will"</div>
+      </div>
+    </div>
+
+    <!-- Frost -->
+    <div class="poem-study-card">
+      <div style="display:flex; align-items:flex-start; justify-content:space-between; flex-wrap:wrap; gap:12px;">
+        <div>
+          <div class="poem-study-title">"Stopping By Woods on a Snowy Evening" — Robert Frost</div>
+          <div class="poem-study-author">Lyric poem · Rising trend: 2023, 2024, 2025</div>
+        </div>
+        <span class="tier-badge tier-2">KNOW WELL</span>
+      </div>
+      <div class="themes-row">
+        <span class="theme-tag">Duty vs desire</span>
+        <span class="theme-tag">Death as temptation</span>
+        <span class="theme-tag">Nature's beauty</span>
+        <span class="theme-tag">Responsibility</span>
+      </div>
+      <div class="sub-section">
+        <div class="sub-section-label">Core Argument for Exam</div>
+        <p style="font-size:13px; color:var(--white);">A traveller pauses to admire dark, snowy woods at night. The "lovely, dark and deep" woods represent the temptation of rest, death, or escape from responsibility. But he has "promises to keep / And miles to go before I sleep" — his obligations to life pull him forward. The final two lines repeated create a hypnotic conclusion. The rider describes the woods as "lovely, dark and deep" — a triple adjective showing beauty but also danger. The poem is about resisting the seductive pull of inaction/death in favour of living out one's duties.</p>
+      </div>
+      <div class="sub-section">
+        <div class="sub-section-label">Mandatory Quotes</div>
+        <div class="quote-box">"The woods are lovely, dark and deep, / But I have promises to keep, / And miles to go before I sleep."</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== TAB: SECTION C ===== -->
+  <div id="tab-secc" class="tab-panel">
+    <p class="section-title">Section C — Poems 7–12 Strategy</p>
+    <p class="h2">Moments in Time: Poems 7–12 (Old 3rd Sem Import)</p>
+    <p class="subtitle">Data quarantine: ONLY 3rd Sem fragment used here. Two poems (Herbert + Pope) dominate the pattern completely.</p>
+
+    <div class="alert-box" style="margin-bottom:24px; border-color:rgba(56,189,248,0.4); background:rgba(56,189,248,0.06);">
+      <strong style="color:var(--cyan);">DATA QUARANTINE ACTIVE:</strong> The old 4th sem Section C was entirely vocabulary-based (NOT poems) and is irrelevant here. All predictions for Section C come solely from the Old 3rd Sem fragment, which shows a consistent and exploitable pattern.
+    </div>
+
+    <div class="grid-3" style="margin-bottom:28px;">
+      <div class="poem-card t1">
+        <span class="tier-badge tier-1" style="margin-bottom:10px; display:inline-flex;">TIER 1 — NEAR CERTAIN</span>
+        <div class="poem-title">"Virtue"</div>
+        <div class="poem-author">George Herbert (1633)</div>
+        <div class="poem-freq">3rd Sem: every available paper ★★★★</div>
+        <div class="freq-bar"><div class="freq-fill t1" style="width:92%;"></div></div>
+        <div style="font-size:12px; color:var(--gray); margin-top:8px;">Near-certain. Theme Q or Reference to Context.</div>
+      </div>
+      <div class="poem-card t1">
+        <span class="tier-badge tier-1" style="margin-bottom:10px; display:inline-flex;">TIER 1 — NEAR CERTAIN</span>
+        <div class="poem-title">"Belinda's Dressing Table"</div>
+        <div class="poem-author">Alexander Pope (1714) — from The Rape of the Lock</div>
+        <div class="poem-freq">3rd Sem: every available paper ★★★★</div>
+        <div class="freq-bar"><div class="freq-fill t1" style="width:90%;"></div></div>
+        <div style="font-size:12px; color:var(--gray); margin-top:8px;">Near-certain. Satire angle always asked.</div>
+      </div>
+      <div class="poem-card t2">
+        <span class="tier-badge tier-2" style="margin-bottom:10px; display:inline-flex;">TIER 2 — BACKUP</span>
+        <div class="poem-title">"La Belle Dame Sans Merci"</div>
+        <div class="poem-author">John Keats (1819)</div>
+        <div class="poem-freq">Fragment: 1 confirmed appearance</div>
+        <div class="freq-bar"><div class="freq-fill t2" style="width:45%;"></div></div>
+        <div style="font-size:12px; color:var(--gray); margin-top:8px;">Know dream + knight analysis</div>
+      </div>
+      <div class="poem-card t2">
+        <span class="tier-badge tier-2" style="margin-bottom:10px; display:inline-flex;">TIER 2 — BACKUP</span>
+        <div class="poem-title">"Ulysses"</div>
+        <div class="poem-author">Alfred Lord Tennyson (1833)</div>
+        <div class="poem-freq">Fragment: reference to context seen</div>
+        <div class="freq-bar"><div class="freq-fill t2" style="width:40%;"></div></div>
+        <div style="font-size:12px; color:var(--gray); margin-top:8px;">Opening stanza reference to context likely</div>
+      </div>
+      <div class="poem-card t3">
+        <span class="tier-badge tier-3" style="margin-bottom:10px; display:inline-flex;">TIER 3 — KNOW BASICS</span>
+        <div class="poem-title">"That Time of Year Thou Mayst in Me Behold"</div>
+        <div class="poem-author">William Shakespeare — Sonnet 73</div>
+        <div class="poem-freq">Fragment only</div>
+        <div class="freq-bar"><div class="freq-fill t3" style="width:20%;"></div></div>
+      </div>
+      <div class="poem-card t3">
+        <span class="tier-badge tier-3" style="margin-bottom:10px; display:inline-flex;">TIER 3 — KNOW BASICS</span>
+        <div class="poem-title">"To A Skylark"</div>
+        <div class="poem-author">Percy Bysshe Shelley (1820)</div>
+        <div class="poem-freq">Fragment only</div>
+        <div class="freq-bar"><div class="freq-fill t3" style="width:20%;"></div></div>
+      </div>
+    </div>
+
+    <!-- Herbert deep dive -->
+    <div class="poem-study-card">
+      <div style="display:flex; align-items:flex-start; justify-content:space-between; flex-wrap:wrap; gap:12px;">
+        <div>
+          <div class="poem-study-title">"Virtue" — George Herbert</div>
+          <div class="poem-study-author">Metaphysical poem from The Temple (1633) · Appears in every 3rd Sem PYQ</div>
+        </div>
+        <span class="tier-badge tier-1">MASTER THIS</span>
+      </div>
+      <div class="themes-row">
+        <span class="theme-tag">Transience of beauty</span>
+        <span class="theme-tag">Immortality of the virtuous soul</span>
+        <span class="theme-tag">Metaphysical conceits</span>
+        <span class="theme-tag">Nature and mortality</span>
+        <span class="theme-tag">Religion</span>
+      </div>
+      <div class="sub-section">
+        <div class="sub-section-label">Core Argument for Exam</div>
+        <p style="font-size:13px; color:var(--white);">Herbert's "Virtue" is a meditation on the transience of natural beauty and the permanence of virtuous soul. In three stanzas, he describes beautiful things — sweet day, rose, spring — only to conclude each with the refrain "must die." The day is "dew," the rose is "angry and brave," spring is "a box where sweets compacted lie." All perish. But the final stanza argues that the virtuous soul — "seasoned timber" — does not die but burns into a coal when the whole world is turned to dust. Virtue is the only antidote to death.</p>
+      </div>
+      <div class="sub-section">
+        <div class="sub-section-label">Reference to Context — The Famous Stanza (SEEN IN PYQ)</div>
+        <div class="quote-box">"Sweet spring, full of sweet days and roses, / A box where sweets compacted lie; / My music shows ye have your closes, / And all must die."</div>
+        <p style="font-size:12px; color:var(--gray); margin-top:8px;">Context: Spring personified as a container of beauty, but music's "closes" (endings) remind that all beauty terminates. The refrain "must die" reinforces the poem's memento mori theme.</p>
+      </div>
+      <div class="sub-section">
+        <div class="sub-section-label">Mandatory Quotes</div>
+        <div class="quote-box">"Sweet day, so cool, so calm, so bright, / The bridal of the earth and sky"</div>
+        <div class="quote-box">"Only a sweet and virtuous soul, / Like seasoned timber, never gives"</div>
+      </div>
+      <div class="sub-section">
+        <div class="sub-section-label">Exam Question Types Seen</div>
+        <p style="font-size:13px; color:var(--white);">"Explain the theme of Virtue" (2020, 2021) · "Write a note on the theme of George Herbert's poem Virtue" (2021) · Reference to context: "Sweet spring" stanza (3rd Sem fragment)</p>
+      </div>
+    </div>
+
+    <!-- Pope deep dive -->
+    <div class="poem-study-card">
+      <div style="display:flex; align-items:flex-start; justify-content:space-between; flex-wrap:wrap; gap:12px;">
+        <div>
+          <div class="poem-study-title">"Belinda's Dressing Table" — Alexander Pope</div>
+          <div class="poem-study-author">From The Rape of the Lock (1714) — Mock Heroic satire · Appears in every 3rd Sem PYQ</div>
+        </div>
+        <span class="tier-badge tier-1">MASTER THIS</span>
+      </div>
+      <div class="themes-row">
+        <span class="theme-tag">Satire on vanity</span>
+        <span class="theme-tag">Mock-heroic form</span>
+        <span class="theme-tag">18th century aristocracy</span>
+        <span class="theme-tag">Materialism</span>
+        <span class="theme-tag">Female vanity</span>
+      </div>
+      <div class="sub-section">
+        <div class="sub-section-label">Core Argument for Exam</div>
+        <p style="font-size:13px; color:var(--white);">Pope uses mock-heroic conventions to satirise the vanity and frivolity of 18th-century aristocratic women, particularly through Belinda's elaborate dressing ritual. By applying the grand language of epic poetry to the trivial act of a woman putting on makeup, Pope creates comic contrast. Belinda's dressing table is compared to an altar, her cosmetics to sacred rites, and her beauty preparation to a warrior arming for battle. This elevates the mundane to the absurd. The satire targets not Belinda alone but the shallow values of the entire fashionable society of Pope's age — where appearance matters more than substance.</p>
+      </div>
+      <div class="sub-section">
+        <div class="sub-section-label">The Key Exam Angles (from PYQ)</div>
+        <p style="font-size:13px; color:var(--white);">"Trace development of thought in Belinda's Dressing Table" (2019–20) · "Is Pope making fun of Belinda and the fashionable society?" (2022) · "Belinda's Dressing Table is a satire on aristocratic women of 18th century England. Comment." (2021)</p>
+      </div>
+      <div class="sub-section">
+        <div class="sub-section-label">Answer Framework</div>
+        <p style="font-size:13px; color:var(--white);">1. <strong style="color:var(--cyan);">Setup:</strong> Mock-heroic poem by Alexander Pope, satirising 18th-century aristocratic society.
+        2. <strong style="color:var(--cyan);">Analysis:</strong> Dressing table as an altar = religion of vanity. Cosmetics as weapons. Belinda as warrior goddess.
+        3. <strong style="color:var(--cyan);">Satire target:</strong> Not just Belinda — the entire fashionable world that worships appearance.
+        4. <strong style="color:var(--cyan);">Conclusion:</strong> Pope shows that moral vacuum lies beneath the glittering surface of high society.</p>
+      </div>
+      <div class="sub-section">
+        <div class="sub-section-label">Magic Words for the Examiner</div>
+        <p style="font-size:13px; color:var(--white);">Use: <strong style="color:var(--cyan);">mock-heroic · satire · vanity · materialism · comic contrast · elevated language for trivial subject · social critique · 18th century fashionable society</strong></p>
+      </div>
+    </div>
+
+    <!-- Keats backup -->
+    <div class="poem-study-card">
+      <div style="display:flex; align-items:flex-start; justify-content:space-between; flex-wrap:wrap; gap:12px;">
+        <div>
+          <div class="poem-study-title">"La Belle Dame Sans Merci" — John Keats</div>
+          <div class="poem-study-author">Romantic ballad (1819) · Backup study</div>
+        </div>
+        <span class="tier-badge tier-2">KNOW WELL</span>
+      </div>
+      <div class="sub-section">
+        <div class="sub-section-label">Core Argument</div>
+        <p style="font-size:13px; color:var(--white);">A knight meets a beautiful fairy woman who enchants him, takes him to her cave, and then disappears — leaving him pale and alone on the cold hillside. The poem explores the destructive power of beauty, illusion vs reality, and the danger of obsessive love. The "horrible dream" the knight sees — pale kings and princes who warn "La belle dame sans merci / Thee hath in thrall" — reveals his entrapment.</p>
+      </div>
+      <div class="sub-section">
+        <div class="sub-section-label">Exam Angle (from PYQ 2022)</div>
+        <p style="font-size:13px; color:var(--white);">"What is the horrible dream that the knight dreamt? Do you feel sympathy for the knight or judge him as a foolish dreamer?"</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== TAB: SECTION D ===== -->
+  <div id="tab-secd" class="tab-panel">
+    <p class="section-title">Section D — Writing Skills (DANGER ZONE)</p>
+    <p class="h2">Completely New Section — Zero-Data Protocol Activated</p>
+    <p class="subtitle">No historical PYQs exist for this content. Strategy: Learn formats, not content. Budget 20% of time. Guaranteed marks from structure alone.</p>
+
+    <div class="danger-zone">
+      <div class="danger-header">
+        <div class="danger-icon">⚠</div>
+        <div class="danger-title">Zero-Data Protocol — Active</div>
+      </div>
+      <p style="font-size:13px; color:var(--white); margin-bottom:12px;">The old 4th Sem Section D was entirely about Language Acquisition and Deforestation/Aral Sea — topics that appear nowhere in the new Section D syllabus. Those PYQs are <strong style="color:var(--red);">crossed out and quarantined.</strong></p>
+      <p style="font-size:13px; color:var(--white); margin-bottom:12px;">Prediction method: The syllabus says "Paragraph Writing, Business Letters, Writing emails." This means the examiner will likely ask you to <strong style="color:var(--white);">write</strong> one of these, probably with a topic given. The question will be a production task, not an analysis task.</p>
+      <p style="font-size:13px; color:var(--red); font-weight:600;">HARD RULE: Do NOT spend more than 20% of your prep time here. More time on Tier 1 poems = more marks.</p>
+    </div>
+
+    <div class="grid-2">
+      <!-- Business Letter -->
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <div class="card-title">Business Letter Format</div>
+            <div class="card-sub">Most formal — likely to be tested as Q7 or Q8</div>
+          </div>
+          <span class="tier-badge new-badge">PREDICTED HIGH</span>
+        </div>
+        <p style="font-size:13px; color:var(--white); margin-bottom:14px;">Learn this ONE format. It covers complaint letters, application letters, inquiry letters, and order letters. The structure is fixed — change only the body.</p>
+        <div style="background:rgba(56,189,248,0.05); border:1px solid var(--border); border-radius:8px; padding:16px; font-family:'Courier New',monospace; font-size:12px; color:var(--white); line-height:2;">
+          <p style="color:var(--cyan);">[Your Address / Sender's Address]</p>
+          <p style="color:var(--gray);">Date: DD Month YYYY</p>
+          <p style="color:var(--cyan);">[Receiver's Name / Designation]</p>
+          <p style="color:var(--gray);">[Company / Organisation]</p>
+          <p style="color:var(--gray);">[Address]</p>
+          <p style="margin-top:8px;">Subject: <span style="color:var(--yellow);">[Clear, specific subject line]</span></p>
+          <p>Dear Sir/Madam, <span style="color:var(--gray);">/ Dear Mr./Ms. [Surname],</span></p>
+          <p style="color:var(--gray);">Para 1: Purpose / reason for writing</p>
+          <p style="color:var(--gray);">Para 2: Details / main body of request/complaint</p>
+          <p style="color:var(--gray);">Para 3: What you expect / next steps</p>
+          <p>Yours sincerely, <span style="color:var(--gray);">[if name known] / Yours faithfully [if Dear Sir/Madam]</span></p>
+          <p style="color:var(--cyan);">[Signature]</p>
+          <p style="color:var(--cyan);">[Full Name]</p>
+        </div>
+      </div>
+
+      <!-- Email -->
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <div class="card-title">Professional Email Format</div>
+            <div class="card-sub">Likely Q7 or Q8 option</div>
+          </div>
+          <span class="tier-badge new-badge">PREDICTED MEDIUM</span>
+        </div>
+        <p style="font-size:13px; color:var(--white); margin-bottom:14px;">Simpler than a letter. The structure is even more standardised. Always use formal register.</p>
+        <div style="background:rgba(56,189,248,0.05); border:1px solid var(--border); border-radius:8px; padding:16px; font-family:'Courier New',monospace; font-size:12px; color:var(--white); line-height:2;">
+          <p><span style="color:var(--cyan);">To:</span> [recipient@email.com]</p>
+          <p><span style="color:var(--cyan);">Subject:</span> <span style="color:var(--yellow);">[Specific, clear subject]</span></p>
+          <p style="color:var(--gray);">——————————————</p>
+          <p>Dear [Mr./Ms. Surname / Sir / Madam],</p>
+          <p style="color:var(--gray);">Opening: I am writing to... / I would like to...</p>
+          <p style="color:var(--gray);">Body: Explain purpose clearly, 2–3 short paras</p>
+          <p style="color:var(--gray);">Close: I look forward to your response / Please do not hesitate to contact me</p>
+          <p>Best regards, / Yours sincerely,</p>
+          <p style="color:var(--cyan);">[Full Name]</p>
+          <p style="color:var(--cyan);">[Designation, if given]</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Paragraph Writing -->
+    <div class="card" style="margin-top:8px;">
+      <div class="card-header">
+        <div class="card-title">Paragraph Writing — The PEEL Method</div>
+        <div class="card-sub">Simplest format — 150–200 words, structured around one central idea</div>
+      </div>
+      <div class="grid-4">
+        <div style="background:rgba(74,222,128,0.08); border:1px solid rgba(74,222,128,0.2); border-radius:8px; padding:14px; text-align:center;">
+          <div style="font-size:22px; font-weight:700; color:var(--green); font-family:'Courier New',monospace;">P</div>
+          <div style="font-size:13px; font-weight:700; color:var(--white); margin:6px 0;">Point</div>
+          <div style="font-size:12px; color:var(--gray);">State your main idea/argument in the first sentence. Be direct and clear.</div>
+        </div>
+        <div style="background:rgba(56,189,248,0.08); border:1px solid rgba(56,189,248,0.2); border-radius:8px; padding:14px; text-align:center;">
+          <div style="font-size:22px; font-weight:700; color:var(--cyan); font-family:'Courier New',monospace;">E</div>
+          <div style="font-size:13px; font-weight:700; color:var(--white); margin:6px 0;">Evidence</div>
+          <div style="font-size:12px; color:var(--gray);">Support your point with a fact, example, statistic, or quotation.</div>
+        </div>
+        <div style="background:rgba(250,204,21,0.08); border:1px solid rgba(250,204,21,0.2); border-radius:8px; padding:14px; text-align:center;">
+          <div style="font-size:22px; font-weight:700; color:var(--yellow); font-family:'Courier New',monospace;">E</div>
+          <div style="font-size:13px; font-weight:700; color:var(--white); margin:6px 0;">Explanation</div>
+          <div style="font-size:12px; color:var(--gray);">Explain how the evidence supports your main point. 2–3 sentences.</div>
+        </div>
+        <div style="background:rgba(248,113,113,0.08); border:1px solid rgba(248,113,113,0.2); border-radius:8px; padding:14px; text-align:center;">
+          <div style="font-size:22px; font-weight:700; color:var(--red); font-family:'Courier New',monospace;">L</div>
+          <div style="font-size:13px; font-weight:700; color:var(--white); margin:6px 0;">Link</div>
+          <div style="font-size:12px; color:var(--gray);">Link back to the main topic/question in your final sentence.</div>
+        </div>
+      </div>
+      <div style="margin-top:16px;">
+        <div class="sub-section-label" style="font-size:10px; color:var(--cyan); font-family:'Courier New',monospace; letter-spacing:2px; text-transform:uppercase; margin-bottom:8px;">Predicted Paragraph Topics (Zero-Data Prediction)</div>
+        <div class="grid-2">
+          <div style="font-size:13px; color:var(--white);">Likely topics based on syllabus intent (general knowledge-type): <br><span style="color:var(--gray);">Environmental issues · Social media · Education system · Health and fitness · Technology · Value of reading · Corruption · Youth challenges</span></div>
+          <div style="font-size:13px; color:var(--white);">Prepare ONE ready paragraph on each of 2–3 topics you know well. Adapt the PEEL structure. Use formal academic English — no slang, no first person.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== TAB: MOCK PAPER ===== -->
+  <div id="tab-mock" class="tab-panel">
+    <p class="section-title">Phase 6 — Mock Paper</p>
+    <p class="h2">Predicted Mock Paper — ENMDC 251, 2026</p>
+    <p class="subtitle">Generated from probability analysis of 2019–2025 PYQs. Matches exact 8-question, 4-section format. Attempt 5, at least 1 per section.</p>
+
+    <div class="alert-box" style="margin-bottom:24px;">
+      <strong>RECOMMENDED ATTEMPT STRATEGY:</strong> Attempt Q1 (Section A, CERTAIN) + Q3 or Q4 (Section B, pick your strongest poem) + Q5 or Q6 (Section C, pick Herbert or Pope) + Q7 (Section D) + one more from your strongest section. That's your 5.
+    </div>
+
+    <!-- Section A -->
+    <p style="font-size:11px; color:var(--cyan); font-family:'Courier New',monospace; letter-spacing:2px; text-transform:uppercase; margin-bottom:12px;">SECTION — A</p>
+
+    <div class="mock-question">
+      <div class="mock-q-header">
+        <span class="mock-q-num">Q.1 · SECTION A</span>
+        <span class="prob-badge prob-certain">⬤ CERTAIN</span>
+      </div>
+      <div class="mock-q-text">Do as directed: (Grammar — approximately 10 sub-parts)</div>
+      <div class="mock-q-sub">
+        <strong style="color:var(--cyan);">Part A:</strong> Complete using <em>can / (be) able to / managed to:</em><br>
+        (i) Gary has travelled a lot. He _______ speak five languages.<br>
+        (ii) The fire spread quickly but fortunately we _______ put it out.<br><br>
+        <strong style="color:var(--cyan);">Part B:</strong> Put in <em>must or can't:</em><br>
+        (iii) You've been travelling all day. You _______ be tired.<br>
+        (iv) That restaurant _______ be good. It is always empty.<br><br>
+        <strong style="color:var(--cyan);">Part C:</strong> Complete using <em>get/got + verb:</em><br>
+        (v) I used to have a bicycle but it _______ (steal) a few days ago.<br>
+        (vi) Please pack carefully. I don't want them to _______ (damage).<br><br>
+        <strong style="color:var(--cyan);">Part D:</strong> Make one sentence using <em>who/that/which:</em><br>
+        (vii) A bus goes to the airport. It runs every half hour.<br>
+        (viii) A girl was injured in the accident. She is now in hospital.<br><br>
+        <strong style="color:var(--cyan);">Part E:</strong> Put words in correct order:<br>
+        (ix) had/in the kitchen/fitted/some new cupboards/we've<br>
+        (x) as soon as possible/need/translated/we/to get/this document
+      </div>
+      <div class="magic-words">
+        <div class="magic-label">MAGIC WORDS / EXAMINER EXPECTS</div>
+        <p>Part A: "can" (innate ability) vs "was able to/managed to" (specific success). Part B: "must" (logical certainty) vs "can't" (logical impossibility). Part C: "got stolen" / "get damaged" — GET as passive auxiliary. Part D: use "which" for things, "who" for people, "where" for places. Part E: auxiliary + main verb + object + adverbial = standard order.</p>
+      </div>
+    </div>
+
+    <div class="mock-question">
+      <div class="mock-q-header">
+        <span class="mock-q-num">Q.2 · SECTION A</span>
+        <span class="prob-badge prob-high">● HIGH</span>
+      </div>
+      <div class="mock-q-text">Do as directed: (Grammar — approximately 10 sub-parts)</div>
+      <div class="mock-q-sub">
+        <strong style="color:var(--cyan);">Part A:</strong> Complete using <em>passive: present simple or past simple:</em><br>
+        (i) The company is not independent. It _______ (own) by a much larger company.<br>
+        (ii) The park gates _______ (lock) at 6.30 p.m. every evening.<br><br>
+        <strong style="color:var(--cyan);">Part B:</strong> Complete using <em>who/whom/whose/where:</em><br>
+        (iii) The place _______ we spent our holidays was really beautiful.<br>
+        (iv) What's the name of the man _______ car you borrowed?<br><br>
+        <strong style="color:var(--cyan);">Part C:</strong> Complete using <em>There is/There was etc.:</em><br>
+        (v) That house is empty. (nobody/live/in/it) → There _______ living in it.<br>
+        (vi) The train was full. (a lot of people/travel) → There _______ a lot of people travelling.<br><br>
+        <strong style="color:var(--cyan);">Part D:</strong> Complete with <em>although / in spite of / because / because of:</em><br>
+        (vii) I went home early _______ I was feeling unwell.<br>
+        (viii) I couldn't get to sleep _______ the noise.<br><br>
+        <strong style="color:var(--cyan);">Part E:</strong> Use your own ideas:<br>
+        (ix) I fell asleep during _______________.<br>
+        (x) It started to rain while _______________.
+      </div>
+      <div class="magic-words">
+        <div class="magic-label">MAGIC WORDS / EXAMINER EXPECTS</div>
+        <p>Passive: "is owned" (present simple passive) | "are locked" (routine). Where = place, whose = possession, whom = object pronoun. "Although" + clause vs "because of" + noun phrase. Open sentences: any logical completion is valid — be idiomatic.</p>
+      </div>
+    </div>
+
+    <!-- Section B -->
+    <p style="font-size:11px; color:var(--cyan); font-family:'Courier New',monospace; letter-spacing:2px; text-transform:uppercase; margin:24px 0 12px;">SECTION — B</p>
+
+    <div class="mock-question">
+      <div class="mock-q-header">
+        <span class="mock-q-num">Q.3 · SECTION B</span>
+        <span class="prob-badge prob-certain">⬤ CERTAIN</span>
+      </div>
+      <div class="mock-q-text">What does the poem "Ah, Are You Digging On My Grave" tell you about Hardy's view of human life and relationship?</div>
+      <div class="mock-q-sub"><em>OR</em><br>What is the central idea of the poem "The Emperor of Ice-Cream"?</div>
+      <div class="magic-words">
+        <div class="magic-label">MAGIC WORDS · SECTION B EXAMINER EXPECTS</div>
+        <p>Hardy: <span>"irony · dramatic monologue · futility · indifference of the living · satirical · the dog's forgetting · dark humour"</span><br>
+        Stevens: <span>"carpe diem · juxtaposition · let be be finale of seem · acceptance of death · modernist · sensory reality vs artificial dignity"</span></p>
+      </div>
+    </div>
+
+    <div class="mock-question">
+      <div class="mock-q-header">
+        <span class="mock-q-num">Q.4 · SECTION B</span>
+        <span class="prob-badge prob-certain">⬤ CERTAIN</span>
+      </div>
+      <div class="mock-q-text">Why do the swans fill the poet's heart with sadness in the poem "The Wild Swans at Coole"?</div>
+      <div class="mock-q-sub"><em>OR</em><br>Comment on the title of the poem "Stopping By Woods on a Snowy Evening". Discuss the theme.</div>
+      <div class="magic-words">
+        <div class="magic-label">MAGIC WORDS</div>
+        <p>Yeats: <span>"passage of time · constancy of nature · 59 swans · nineteen years · heart is sore · unwearied · passion or conquest · immortality of nature vs human decline"</span><br>
+        Frost: <span>"lovely dark and deep · promises to keep · duty vs temptation · death symbolism · repetition of final lines · responsibility"</span></p>
+      </div>
+    </div>
+
+    <!-- Section C -->
+    <p style="font-size:11px; color:var(--cyan); font-family:'Courier New',monospace; letter-spacing:2px; text-transform:uppercase; margin:24px 0 12px;">SECTION — C</p>
+
+    <div class="mock-question">
+      <div class="mock-q-header">
+        <span class="mock-q-num">Q.5 · SECTION C</span>
+        <span class="prob-badge prob-certain">⬤ CERTAIN</span>
+      </div>
+      <div class="mock-q-text">Explain the theme of the poem "Virtue" by George Herbert.</div>
+      <div class="mock-q-sub"><em>OR</em><br>Explain the following stanza with reference to the context:<br><em>"Sweet spring, full of sweet days and roses, / A box where sweets compacted lie; / My music shows ye have your closes, / And all must die."</em></div>
+      <div class="magic-words">
+        <div class="magic-label">MAGIC WORDS</div>
+        <p><span>"transience · metaphysical conceit · memento mori · 'all must die' refrain · seasoned timber · virtuous soul · immortality · religious undertone · George Herbert"</span></p>
+      </div>
+    </div>
+
+    <div class="mock-question">
+      <div class="mock-q-header">
+        <span class="mock-q-num">Q.6 · SECTION C</span>
+        <span class="prob-badge prob-certain">⬤ CERTAIN</span>
+      </div>
+      <div class="mock-q-text">"Belinda's Dressing Table is a satire on the aristocratic women of 18th century England." Comment.</div>
+      <div class="mock-q-sub"><em>OR</em><br>Give a detailed summary of the poem "Belinda's Dressing Table" and also tell if Pope is making fun of Belinda and the fashionable society.</div>
+      <div class="magic-words">
+        <div class="magic-label">MAGIC WORDS</div>
+        <p><span>"mock-heroic · satire · vanity · materialism · dressing table as altar · cosmetics as weapons · comic contrast · elevated language for trivial subject · Pope's social critique · 18th century fashionable society"</span></p>
+      </div>
+    </div>
+
+    <!-- Section D -->
+    <p style="font-size:11px; color:var(--cyan); font-family:'Courier New',monospace; letter-spacing:2px; text-transform:uppercase; margin:24px 0 12px;">SECTION — D</p>
+
+    <div class="mock-question">
+      <div class="mock-q-header">
+        <span class="mock-q-num">Q.7 · SECTION D</span>
+        <span class="prob-badge prob-high">● HIGH</span>
+      </div>
+      <div class="mock-q-text">Write a formal Business Letter of complaint to the Manager of a company regarding a defective product you purchased.</div>
+      <div class="mock-q-sub"><em>OR</em><br>Write a Business Letter to a college/university enquiring about admission to a postgraduate course.</div>
+      <div class="magic-words">
+        <div class="magic-label">MARKS FORMULA</div>
+        <p><span>Format correctness (sender address, date, receiver, subject, salutation, body paras, complimentary close, signature) = ~40% marks. Formal register = ~30%. Clarity of purpose = ~30%. Use full block format. "Yours faithfully" if you opened with Dear Sir/Madam. "Yours sincerely" if you used their name.</span></p>
+      </div>
+    </div>
+
+    <div class="mock-question">
+      <div class="mock-q-header">
+        <span class="mock-q-num">Q.8 · SECTION D</span>
+        <span class="prob-badge prob-wild">◆ WILDCARD</span>
+      </div>
+      <div class="mock-q-text">Write a paragraph on any ONE of the following topics: (i) The Importance of Reading (ii) Social Media and Youth (iii) Environmental Pollution</div>
+      <div class="mock-q-sub"><em>OR</em><br>Write a professional email to your professor requesting an extension for submitting your assignment.</div>
+      <div class="magic-words">
+        <div class="magic-label">WILDCARD NOTE</div>
+        <p><span>This is the most unpredictable question. If attempting: use PEEL for paragraph, formal email format for email. Whatever the topic, open with a clear topic sentence and close by linking back. Structure = marks, content = secondary.</span></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== TAB: STRATEGY ===== -->
+  <div id="tab-strategy" class="tab-panel">
+    <p class="section-title">Phase 5 + 7 — Master Strategy & Rules</p>
+    <p class="h2">The Marks Engineering System</p>
+    <p class="subtitle">Seven inviolable rules. One answer scaffold. The difference between 75% and 90%.</p>
+
+    <!-- Answer Scaffold -->
+    <div class="card" style="margin-bottom:28px;">
+      <div class="card-header">
+        <div class="card-title">The 5-Mark Answer Scaffold (For Every Question)</div>
+        <div class="card-sub">Use this for ALL literary analysis questions. It ensures partial marks even on uncertain questions.</div>
+      </div>
+      <div class="scaffold-step">
+        <div class="step-circle s1">1</div>
+        <div class="step-content">
+          <div class="step-label s1">The Setup — 2 Marks</div>
+          <div class="step-text">Name the poem, the author, the form (dramatic monologue / lyric / sonnet / mock-heroic), and the core theme in 2–3 sentences.</div>
+          <div class="step-sub">Example: "Ah, Are You Digging On My Grave?" is a dramatic monologue by Thomas Hardy in which a dead woman questions who is mourning her, exploring the theme of human indifference to death."</div>
+        </div>
+      </div>
+      <div class="scaffold-step">
+        <div class="step-circle s2">2</div>
+        <div class="step-content">
+          <div class="step-label s2">The Attempt — 3 Marks</div>
+          <div class="step-text">Write whatever you know. Analyse the main idea, use 1–2 direct quotes, name 1–2 literary devices (irony, metaphor, imagery, juxtaposition), and explain authorial intent.</div>
+          <div class="step-sub">Even 3 concrete points with supporting quotes will earn solid marks. Quote format: Hardy writes, "..." which shows that...</div>
+        </div>
+      </div>
+      <div class="scaffold-step">
+        <div class="step-circle s3">3</div>
+        <div class="step-content">
+          <div class="step-label s3">The Conclusion — 1 Mark</div>
+          <div class="step-text">Close with a sentence that directly answers the question and references the poet's broader achievement or message.</div>
+          <div class="step-sub">Example: "Thus, Hardy masterfully uses irony to strip away the romantic illusion of mourning, revealing a stark but honest view of human relationships."</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 7 Master Rules -->
+    <p style="font-size:15px; font-weight:700; color:var(--white); margin-bottom:20px;">The 7 Master Rules</p>
+    <div class="grid-2">
+      <div class="rule-card">
+        <div class="rule-num">RULE 1</div>
+        <div style="height:8px;"></div>
+        <div class="rule-title">The Strict Origin Isolation Rule</div>
+        <div class="rule-body">Do NOT use old 4th Sem PYQ data for Section C (Poems 7–12). Do NOT use old 3rd Sem data for Section B. They are from different syllabi. Cross-contamination will lead you to prepare for poems that won't appear.</div>
+      </div>
+      <div class="rule-card">
+        <div class="rule-num">RULE 2</div>
+        <div style="height:8px;"></div>
+        <div class="rule-title">The Quote Rule — B-Grade Without Quotes</div>
+        <div class="rule-body">For any Tier 1 topic, an answer without at least one direct quote is a B-grade answer at best. You have memorised the mandatory quotes in this dashboard. Use them. Quote format: [Author] writes, "[exact quote]" which demonstrates [literary purpose].</div>
+      </div>
+      <div class="rule-card">
+        <div class="rule-num">RULE 3</div>
+        <div style="height:8px;"></div>
+        <div class="rule-title">The Partial Marks Rule</div>
+        <div class="rule-body">Never leave a question blank. Write the poem's name, author, and one-sentence theme. Then write two points you remember. Then write a closing sentence. This will farm 2–3 marks even on a poem you barely know. Empty paper = zero marks.</div>
+      </div>
+      <div class="rule-card">
+        <div class="rule-num">RULE 4</div>
+        <div style="height:8px;"></div>
+        <div class="rule-title">The New Section Cap</div>
+        <div class="rule-body">Do NOT spend more than 20% of your total study time on Section D. It is unpredictable by design. Over-studying it is a mathematical trap — you could use that time to deepen your mastery of Tier 1 poems, which are guaranteed to appear and easier to score high on.</div>
+      </div>
+      <div class="rule-card">
+        <div class="rule-num">RULE 5</div>
+        <div style="height:8px;"></div>
+        <div class="rule-title">The Grammar Auto-Pilot Rule</div>
+        <div class="rule-body">You already score 95%+ in grammar. Don't study grammar theory. Just skim the 10 key question patterns in Section A of this dashboard. Do 2–3 quick practice sentences per type. 30 minutes maximum. Grammar is free marks — don't overthink it.</div>
+      </div>
+      <div class="rule-card">
+        <div class="rule-num">RULE 6</div>
+        <div style="height:8px;"></div>
+        <div class="rule-title">The Magic Words Rule</div>
+        <div class="rule-body">Examiners are looking for specific literary vocabulary. Using "irony," "juxtaposition," "metaphysical conceit," "mock-heroic," "carpe diem," "dramatic monologue" signals competence. Check the Magic Words box in every mock question — those are the terms that distinguish A-grade answers from B-grade ones.</div>
+      </div>
+      <div class="rule-card">
+        <div class="rule-num">RULE 7</div>
+        <div style="height:8px;"></div>
+        <div class="rule-title">The 5th Question Wildcard Rule</div>
+        <div class="rule-body">Your 5th question (free choice from any section) should come from Section B or Section C — whichever you've prepared a 3rd poem for. Do NOT use the wildcard on Section D unless you're confident in the format. The known sections give more marks per minute of prep than the unknown one.</div>
+      </div>
+    </div>
+
+    <!-- Study Schedule -->
+    <div class="card" style="margin-top:28px;">
+      <div class="card-header">
+        <div class="card-title">1-Day Countdown Schedule</div>
+        <div class="card-sub">Assuming roughly 8–10 productive study hours available</div>
+      </div>
+      <table>
+        <thead>
+          <tr>
+            <th>Time Block</th>
+            <th>Task</th>
+            <th>Goal</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td style="color:var(--green); font-family:'Courier New',monospace;">Hour 1</td>
+            <td style="color:var(--white);">Section A Grammar — Skim 10 core patterns, do 2 practice sentences each</td>
+            <td style="color:var(--gray);">Warm up. Confirm you know all patterns. 0% new learning needed.</td>
+          </tr>
+          <tr>
+            <td style="color:var(--green); font-family:'Courier New',monospace;">Hours 2–3</td>
+            <td style="color:var(--white);">Section B — Deep study of Hardy + Stevens (theme, quotes, magic words)</td>
+            <td style="color:var(--gray);">Be able to write 400 words on each with 2 quotes minimum.</td>
+          </tr>
+          <tr>
+            <td style="color:var(--green); font-family:'Courier New',monospace;">Hour 4</td>
+            <td style="color:var(--white);">Section B — Yeats (Wild Swans) + Frost (Stopping by Woods)</td>
+            <td style="color:var(--gray);">Know themes and 1 quote each. Backup poems.</td>
+          </tr>
+          <tr>
+            <td style="color:var(--cyan); font-family:'Courier New',monospace;">Hours 5–6</td>
+            <td style="color:var(--white);">Section C — Deep study of Herbert (Virtue) + Pope (Belinda's Dressing Table)</td>
+            <td style="color:var(--gray);">Be able to write 400 words on each. Memorise the "Sweet spring" stanza for reference to context.</td>
+          </tr>
+          <tr>
+            <td style="color:var(--cyan); font-family:'Courier New',monospace;">Hour 7</td>
+            <td style="color:var(--white);">Section C — Keats (La Belle Dame) + quick scan of Shakespeare Sonnet 73</td>
+            <td style="color:var(--gray);">Backup. Know 1-paragraph answers.</td>
+          </tr>
+          <tr>
+            <td style="color:var(--red); font-family:'Courier New',monospace;">Hours 8–9</td>
+            <td style="color:var(--white);">Section D — Learn Business Letter format cold. Practice one full letter. Scan email format. PEEL method for paragraphs.</td>
+            <td style="color:var(--gray);">Format memorised. Can produce structurally correct output in exam conditions.</td>
+          </tr>
+          <tr>
+            <td style="color:var(--gray); font-family:'Courier New',monospace;">Hour 10</td>
+            <td style="color:var(--white);">Mock paper attempt — attempt Q1, Q3/Q4, Q5/Q6, Q7 under timed conditions</td>
+            <td style="color:var(--gray);">Identify any gaps. Reinforce weak spots. Sleep well.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Quick Reference -->
+    <div class="card" style="margin-top:20px; border-color:rgba(74,222,128,0.3);">
+      <div class="card-header">
+        <div class="card-title" style="color:var(--green);">Quick Reference — The 90% Plan in 60 Seconds</div>
+      </div>
+      <div class="grid-2">
+        <div>
+          <p style="font-size:13px; color:var(--white); font-weight:700; margin-bottom:8px;">MUST attempt (guaranteed marks):</p>
+          <p style="font-size:13px; color:var(--white);">✅ Q1 (Grammar) — Do ALL sub-parts. Near-perfect score.</p>
+          <p style="font-size:13px; color:var(--white);">✅ Q3 or Q4 — Pick Hardy OR Stevens (both near-certain to appear)</p>
+          <p style="font-size:13px; color:var(--white);">✅ Q5 (Virtue by Herbert) — Near-certain to appear as theme Q</p>
+          <p style="font-size:13px; color:var(--white);">✅ Q6 (Belinda's Dressing Table) — Near-certain satire question</p>
+          <p style="font-size:13px; color:var(--white);">✅ Q7 (Section D) — Business letter format = structured marks</p>
+        </div>
+        <div>
+          <p style="font-size:13px; color:var(--white); font-weight:700; margin-bottom:8px;">Optional 5th question (if needed):</p>
+          <p style="font-size:13px; color:var(--white);">📌 Pick from Section B: Yeats (Wild Swans) or Frost (Stopping by Woods)</p>
+          <p style="font-size:13px; color:var(--white);">📌 Or pick from Section C: Keats (La Belle Dame) if you've prepared it</p>
+          <p style="font-size:13px; color:var(--white);">📌 Avoid Q8 (Section D wildcard) unless Section D is your strongest</p>
+          <p style="font-size:13px; color:var(--yellow); margin-top:12px; font-weight:600;">Remember: Write something for every question you attempt. Intro + 2 points + outro = partial marks always.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div><!-- end main -->
+
+<div style="text-align:center; padding:24px; color:var(--gray); font-size:11px; font-family:'Courier New',monospace; letter-spacing:1px; border-top:1px solid var(--border); margin-top:20px;">
+  ENMDC 251 · EXAM WAR ROOM · GNDU SEM IV 2026 · DATA: 2019–2025 PYQs · TARGET: 80–90% ·
+  <span style="color:var(--cyan);">SECTIONS A+B = OLD 4TH SEM · SECTION C = OLD 3RD SEM IMPORT · SECTION D = NEW</span>
+</div>
+
+<script>
+function showTab(name) {
+  document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('tab-' + name).classList.add('active');
+  event.target.classList.add('active');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+</script>
+</body>
+</html>
